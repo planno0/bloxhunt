@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>BloxHunt — Encuentra tu próximo juego de Roblox</title>
+<meta name="description" content="Catálogo no oficial con más de 600 juegos reales de Roblox, filtrables por género, jugadores en directo y valoración. Datos en vivo desde Roblox.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" data-cursor-root aria-hidden="true">
+  <span class="cursor-dot"></span>
+  <span class="cursor-ring"></span>
+</div>
+
+<header class="nav" data-nav>
+  <div class="container nav-inner">
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>BLOX<em>HUNT</em></a>
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="text" placeholder="Buscar juego… (ej. obby, simulador, tycoon)">
+    </div>
+    <div class="nav-meta"><span class="pulse" aria-hidden="true"></span>Datos en vivo de Roblox</div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" data-hero-glow>
+    <div class="container hero-inner">
+      <p class="kicker">Catálogo no oficial · 18 géneros</p>
+      <h1 class="reveal" data-reveal>Encuentra tu próximo <em>juego de Roblox</em>.</h1>
+      <p class="hero-sub reveal" data-reveal>Más de 1.400 experiencias reales sacadas directamente de Roblox — con jugadores en directo, valoración y enlace para jugar ya. Filtra por género, busca por nombre y descubre algo nuevo.</p>
+
+      <div class="stats-row reveal" data-reveal>
+        <div class="stat"><div class="stat-num" id="stat-total" data-count-to="0">0</div><div class="stat-label">Juegos en el catálogo</div></div>
+        <div class="stat"><div class="stat-num" id="stat-genres" data-count-to="0">0</div><div class="stat-label">Géneros distintos</div></div>
+        <div class="stat"><div class="stat-num" id="stat-playing" data-count-to="0">0</div><div class="stat-label">Jugando ahora mismo</div></div>
+        <div class="stat"><div class="stat-num" id="stat-rating" data-count-to="0" data-suffix="%">0</div><div class="stat-label">Valoración media</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-featured reveal" data-reveal>
+    <div class="container">
+      <p class="kicker">Ahora mismo</p>
+      <h2>Lo más jugado del catálogo.</h2>
+      <div class="featured-grid" id="featured-grid"></div>
+    </div>
+  </section>
+
+  <section class="section-catalog">
+    <div class="container">
+      <p class="kicker" id="catalog-anchor">Explorar</p>
+      <h2>Todo el catálogo.</h2>
+
+      <div class="filters">
+        <div class="filter-row" id="genre-filters">
+          <span class="filter-label">Género</span>
+          <!-- chips injected by JS -->
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Ordenar</span>
+          <select id="sort">
+            <option value="playing-desc">Jugando ahora ↓</option>
+            <option value="rating-desc">Valoración ↓</option>
+            <option value="favorites-desc">Favoritos ↓</option>
+            <option value="visits-desc">Visitas totales ↓</option>
+            <option value="name-asc">Nombre A–Z</option>
+            <option value="new-desc">Más recientes</option>
+          </select>
+          <button class="btn-clear" id="clear-filters">Limpiar filtros</button>
+        </div>
+      </div>
+
+      <div class="results-head">
+        <p class="results-count"><strong id="result-count">0</strong> juegos encontrados</p>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty-state" id="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <p>Ningún juego coincide con esos filtros.</p>
+      </div>
+      <button class="btn btn-line" id="load-more" hidden>Ver más juegos</button>
+    </div>
+  </section>
+
+  <section class="section faq-section reveal" data-reveal id="faq">
+    <div class="container">
+      <p class="kicker">Preguntas frecuentes</p>
+      <h2>Antes de que preguntes.</h2>
+      <div class="faq-list" data-faq>
+        <details>
+          <summary>¿Esto es oficial de Roblox?</summary>
+          <div class="faq-body">No. BloxHunt es un catálogo independiente que usa la API pública de Roblox para mostrar juegos reales. No tiene ninguna relación con Roblox Corporation.</div>
+        </details>
+        <details>
+          <summary>¿Los datos son en tiempo real?</summary>
+          <div class="faq-body">Los jugadores en directo, visitas y valoración se recogieron directamente de Roblox en el momento de generar este catálogo. Para ver el número exacto en este instante, entra en el juego desde el botón "Jugar en Roblox".</div>
+        </details>
+        <details>
+          <summary>¿Cómo se elige qué juegos aparecen?</summary>
+          <div class="faq-body">Se toman de las categorías de descubrimiento oficiales de Roblox (tendencias por género, más jugados, mejor valorados, etc.), por lo que reflejan lo que realmente está en auge en la plataforma.</div>
+        </details>
+        <details>
+          <summary>¿Por qué unos géneros tienen muchos más juegos que otros?</summary>
+          <div class="faq-body">Refleja el propio catálogo de Roblox: géneros como Simulación tienen muchísimos más juegos activos que otros como Educativo o Social.</div>
+        </details>
+        <details>
+          <summary>¿Puedo jugar directamente aquí?</summary>
+          <div class="faq-body">No, BloxHunt es solo un buscador. El botón "Jugar en Roblox" te lleva a la página real del juego en roblox.com.</div>
+        </details>
+        <details>
+          <summary>¿Por qué "Terror" no es un género oficial de Roblox?</summary>
+          <div class="faq-body">Roblox no tiene "Terror" como categoría propia — estos juegos suelen aparecer repartidos en Supervivencia, Simulación o Aventura. En BloxHunt los agrupamos nosotros a mano buscando juegos de miedo reales, para que no tengas que rebuscar entre otras categorías.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="container foot-inner">
+    <span>BloxHunt — catálogo no oficial, sin relación con Roblox Corporation.</span>
+    <span id="foot-updated">Datos recogidos de la API pública de Roblox.</span>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal-body" role="dialog" aria-modal="true"></div>
+</div>
+
+<script src="games_data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
